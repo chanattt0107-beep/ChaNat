@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cha Nat - รับวาด & ลงสีของตกแต่ง</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Mitr', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFBF0',
+                        pinky: {
+                            light: '#FFE4E1',
+                            DEFAULT: '#FFB6C1',
+                            dark: '#FF91A4'
+                        },
+                        brown: {
+                            light: '#A0522D',
+                            DEFAULT: '#6B4423',
+                            dark: '#4A2F1D'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(255, 182, 193, 0.3)',
+                        'card': '0 10px 25px -5px rgba(255, 182, 193, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FFFBF0; color: #6B4423; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFFBF0; }
+        ::-webkit-scrollbar-thumb { background: #FFB6C1; border-radius: 10px; }
+        .modal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .modal-content { transition: transform 0.3s ease; transform: translateY(20px) scale(0.95); }
+        .modal.active .modal-content { transform: translateY(0) scale(1); }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 4s ease-in-out 2s infinite; }
+        .animate-float-reverse { animation: float-reverse 5s ease-in-out 1s infinite; }
+        @keyframes float-reverse { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(15px) rotate(-8deg); } }
+    </style>
+</head>
+<body class="antialiased selection:bg-pinky selection:text-white relative">
+
+    <svg width="0" height="0" class="hidden absolute pointer-events-none">
+        <symbol id="icon-teddy" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="6" cy="7" r="3.5" /><circle cx="6" cy="7" r="1.5" fill="#FFFBF0" />
+            <circle cx="18" cy="7" r="3.5" /><circle cx="18" cy="7" r="1.5" fill="#FFFBF0" />
+            <path d="M12 6C7 6 4 10 4 15C4 20 7 22.5 12 22.5C17 22.5 20 20 20 15C20 10 17 6 12 6Z" />
+            <circle cx="8.5" cy="12" r="1.2" fill="#FFFBF0" /><circle cx="15.5" cy="12" r="1.2" fill="#FFFBF0" />
+            <ellipse cx="12" cy="16.5" rx="4" ry="3" fill="#FFFBF0" /><ellipse cx="12" cy="15" rx="1.5" ry="1" fill="#6B4423" />
+            <path d="M12 16v1.5M10.5 18c.5.5 2.5.5 3 0" stroke="#6B4423" stroke-width="1.2" fill="none" stroke-linecap="round" />
+        </symbol>
+        <symbol id="icon-button" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="#F0C7D3" /><circle cx="50" cy="50" r="42" fill="#F8E2E8" />
+            <circle cx="40" cy="40" r="5.5" fill="#FFFFFF" /><circle cx="60" cy="40" r="5.5" fill="#FFFFFF" />
+            <path d="M38 39 L62 63 M62 39 L38 63" stroke="#DCA2B1" stroke-width="8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-heart-cute" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </symbol>
+    </svg>
+
+    <div class="max-w-md mx-auto min-h-screen bg-cream shadow-xl relative overflow-hidden">
+        
+        <div class="absolute inset-0 pointer-events-none z-0 opacity-70">
+            <svg class="absolute top-[5%] left-[8%] w-10 h-10 text-pinky animate-float opacity-30" viewBox="0 0 24 24"><use href="#icon-teddy"></use></svg>
+            <svg class="absolute top-[15%] right-[5%] w-12 h-12 text-pinky-dark animate-float-delayed opacity-20" viewBox="0 0 24 24"><use href="#icon-heart-cute"></use></svg>
+        </div>
+
+        <header class="bg-gradient-to-r from-pinky-light/60 to-cream pt-10 pb-8 px-6 relative rounded-b-[40px] shadow-sm z-10 border-b-4 border-white flex items-center gap-5">
+            <div class="shrink-0 relative group">
+                <div class="w-24 h-24 rounded-2xl border-[4px] border-white shadow-md overflow-hidden bg-white flex items-center justify-center relative z-10">
+                    <img src="logo.png" alt="Cha Nat Logo" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/150x150/FFB6C1/ffffff?text=Cha+Nat';">
+                </div>
+                <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm border-2 border-pinky-light z-20">
+                    <i data-lucide="palette" class="w-4 h-4 text-pinky-dark"></i>
+                </div>
+            </div>
+
+            <div class="flex-1 text-left relative z-10">
+                <div class="flex items-center gap-2 mb-1 opacity-80">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-pinky-dark fill-pinky-dark"></i>
+                    <i data-lucide="heart" class="w-4 h-4 text-brown"></i>
+                </div>
+                <h1 class="text-[34px] leading-tight font-bold text-brown mb-2">Cha Nat</h1>
+                <p class="text-brown-light text-[11px] leading-relaxed font-medium tracking-wide bg-white inline-block px-3 py-1.5 rounded-2xl shadow-sm border border-pinky-light/40 uppercase">
+                    Artist & Colorist
+                </p>
+            </div>
+        </header>
+
+        <main class="px-6 py-8 space-y-12 relative z-10">
+
+            <section class="text-center space-y-3 relative">
+                <div class="bg-white/80 border border-pinky rounded-2xl p-3 mb-6 shadow-sm">
+                    <p class="text-[10px] text-brown-light uppercase tracking-widest mb-1">Current Status</p>
+                    <div class="flex items-center justify-center gap-2">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pinky-dark opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-pinky-dark"></span>
+                        </span>
+                        <span class="text-sm font-medium text-brown uppercase">เปิดรับออเดอร์ปกติ</span>
+                    </div>
+                </div>
+
+                <h2 class="text-xl font-medium flex items-center justify-center gap-2 text-brown">
+                    <i data-lucide="brush" class="w-5 h-5 text-pinky-dark"></i>
+                    ยินดีต้อนรับสู่ร้าน Cha Nat
+                </h2>
+                <p class="text-sm leading-relaxed text-brown-light px-4">
+                    รับวาดของตกแต่งและลงสีของตกแต่งหลากหลายสไตล์<br>
+                    งานคุณภาพ ใส่ใจทุกรายละเอียดค่ะ
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-2 mt-4">
+                    <span class="text-[10px] font-bold bg-pinky-dark text-white px-3 py-1 rounded-full shadow-sm uppercase">วาดของตกแต่ง</span>
+                    <span class="text-[10px] font-bold bg-white border border-pinky-dark text-pinky-dark px-3 py-1 rounded-full shadow-sm uppercase">ลงสีของตกแต่ง</span>
+                    <span class="text-[10px] font-bold bg-pinky-light text-brown px-3 py-1 rounded-full shadow-sm uppercase">PNG File</span>
+                </div>
+            </section>
+
+            <section class="bg-pinky/20 rounded-3xl p-6 relative shadow-card border border-white">
+                <h2 class="text-xl font-medium mb-4 text-center flex items-center justify-center gap-2 text-brown">
+                    <i data-lucide="layout-grid" class="w-5 h-5 text-pinky-dark"></i>
+                    ช่องทางตรวจสอบ
+                </h2>
+                
+                <div class="grid grid-cols-1 gap-3 relative z-10">
+                    <a href="https://drive.google.com/drive/folders/1pDLunIV4mnnoyB52iq0nFXcPI7_pGZUY" target="_blank" class="bg-white hover:bg-pinky-light/30 border-2 border-transparent hover:border-pinky-light transition-all rounded-2xl p-4 flex items-center justify-between shadow-sm group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 shrink-0 rounded-full bg-cream border border-pinky-light flex items-center justify-center">
+                                <i data-lucide="image" class="w-5 h-5 text-pinky-dark"></i>
+                            </div>
+                            <span class="font-medium text-lg text-brown group-hover:text-pinky-dark">ตัวอย่างผลงาน</span>
+                        </div>
+                        <i data-lucide="external-link" class="w-5 h-5 text-pinky"></i>
+                    </a>
+
+                    <a href="https://chanat.pages.dev/" target="_blank" class="bg-white/50 border-2 border-dashed border-pinky-dark hover:bg-white transition-all rounded-2xl p-4 flex items-center justify-between shadow-sm group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 shrink-0 rounded-full bg-pinky-dark flex items-center justify-center">
+                                <i data-lucide="calendar-check" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <span class="font-medium text-lg text-brown group-hover:text-pinky-dark">เช็คคิวงานที่นี่</span>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-pinky shrink-0 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+
+                    <button onclick="openModal('style')" class="bg-white hover:bg-pinky-light/30 border-2 border-transparent hover:border-pinky-light transition-all rounded-2xl p-4 flex items-center justify-between shadow-sm group">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 shrink-0 rounded-full bg-pinky-light flex items-center justify-center">
+                                <i data-lucide="palette" class="w-5 h-5 text-pinky-dark"></i>
+                            </div>
+                            <span class="font-medium text-lg text-brown group-hover:text-pinky-dark">เลือกลายเส้น</span>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-pinky"></i>
+                    </button>
+                </div>
+            </section>
+            <section class="relative">
+                <h2 class="text-xl font-medium mb-4 flex items-center gap-2 border-b-2 border-pinky-light pb-2 text-brown">
+                    <i data-lucide="receipt" class="w-5 h-5 text-pinky-dark"></i>
+                    เรทราคาเบื้องต้น
+                </h2>
+                
+                <div class="bg-white rounded-3xl shadow-card p-6 space-y-4 border-2 border-pinky-light relative mb-6">
+                    <div class="flex items-end justify-between border-b border-dashed border-pinky/50 pb-3">
+                        <div>
+                            <span class="block font-medium text-xl text-pinky-dark">งานลงสี</span>
+                            <span class="text-xs text-brown-light">Coloring Service</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center bg-cream p-2 rounded-lg"><span class="text-brown">แนวน่ารัก</span> <span class="font-medium text-brown">49.-</span></li>
+                        <li class="flex justify-between items-center bg-cream p-2 rounded-lg"><span class="text-brown">แนว ADS</span> <span class="font-medium text-brown">109.-</span></li>
+                        <li class="flex justify-between items-center bg-cream p-2 rounded-lg"><span class="text-brown">แนวดินสอสีน้ำ</span> <span class="font-medium text-brown">119.-</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-gradient-to-b from-white to-pinky-light/30 rounded-3xl shadow-card p-6 space-y-4 border-2 border-pinky-dark relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-pinky-dark text-white text-[10px] px-3 py-1 rounded-bl-xl font-medium">DRAWING ✨</div>
+                    <div class="flex items-end justify-between border-b border-dashed border-pinky-dark/40 pb-3">
+                        <div>
+                            <span class="block font-medium text-lg text-pinky-dark">งานสั่งวาด (เซ็ต 5 ชิ้น)</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-brown">
+                        <li class="flex items-center justify-between"><span>แนว ADS</span> <b>359.-</b></li>
+                        <li class="flex items-center justify-between"><span>แนวดินสอสีน้ำ</span> <b>379.-</b></li>
+                    </ul>
+                    <div class="bg-white/60 rounded-xl p-3 text-[11px] text-center border border-pinky-light">
+                        * จำนวนอื่นๆ สอบถามราคาได้เลยค่ะ
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-pinky-light relative">
+                    <h3 class="font-medium mb-2 flex items-center gap-1.5 text-sm text-brown"><i data-lucide="clipboard-list" class="w-4 h-4 text-pinky"></i> ขั้นตอน</h3>
+                    <ul class="text-[10px] text-brown-light space-y-2 list-decimal list-inside leading-tight">
+                        <li>เลือกลายเส้น/แจ้งโทนสี</li>
+                        <li>รอสรุปยอด/ตรวจสอบ</li>
+                        <li>มัดจำ 50%</li>
+                        <li>รอตามคิว (งดจิก/เร่ง)</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-pinky-light relative">
+                    <h3 class="font-medium mb-2 flex items-center gap-1.5 text-sm text-brown"><i data-lucide="shield-alert" class="w-4 h-4 text-pinky"></i> กฎร้าน</h3>
+                    <ul class="text-[10px] text-brown-light space-y-2 list-disc list-inside leading-tight">
+                        <li>มัดจำก่อนเริ่มงาน</li>
+                        <li>ไม่ก๊อปงานเก่า/บรีฟใหม่</li>
+                        <li>ยกเลิกหลังเช็ค=ไม่คืนเงิน</li>
+                        <li>เซฟงานภายใน 7 วัน</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-3xl p-6 relative shadow-card border-2 border-pinky-dark/50">
+                <h2 class="text-lg font-medium mb-3 flex items-center gap-2 text-brown">
+                    <i data-lucide="info" class="w-5 h-5 text-pinky-dark"></i>
+                    รายละเอียดเพิ่มเติม
+                </h2>
+                <div class="space-y-3 text-xs text-brown-light leading-relaxed text-left">
+                    <p class="flex items-start gap-2"><i data-lucide="clock" class="w-4 h-4 shrink-0 text-pinky"></i> ไม่รับงานเร่ง! ระยะเวลา 1 เซ็ต ประมาณ 2-10 วัน (ติดเรียน/งานอื่นบ้างแต่ไม่ทิ้งงานค่ะ)</p>
+                    <p class="flex items-start gap-2"><i data-lucide="file-type" class="w-4 h-4 shrink-0 text-pinky"></i> ส่งงานเป็นไฟล์ PNG ผ่าน Google Drive</p>
+                    <p class="flex items-start gap-2"><i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-pinky"></i> งานลงสี "ไม่ใช่" งานลิขสิทธิ์ขาด กรุณาทำตามกฎของร้าน</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-cream pt-10 pb-12 px-6 rounded-t-[40px] text-center mt-2 relative z-10 border-t-2 border-pinky-light shadow-soft">
+            <h2 class="text-[15px] font-bold mb-6 tracking-wider text-brown flex items-center justify-center gap-2 uppercase">
+               CONTACT US <i data-lucide="heart" class="w-4 h-4 text-pinky-dark fill-pinky-dark"></i>
+            </h2>
+            
+            <div class="flex flex-col items-center gap-3 mb-10">
+                <div class="flex justify-center gap-3 w-full max-w-[280px]">
+                    <a href="https://www.facebook.com/share/1DZRnC42XC/" target="_blank" class="flex-1 bg-brown text-white py-3 rounded-full text-[11px] font-bold tracking-wider hover:-translate-y-1 transition-transform shadow-md flex justify-center items-center uppercase">FACEBOOK</a>
+                    <a href="https://lin.ee/T92fd8X" target="_blank" class="flex-1 bg-white border-[1.5px] border-brown text-brown py-3 rounded-full text-[11px] font-bold tracking-wider hover:-translate-y-1 transition-transform shadow-md flex justify-center items-center uppercase">LINE</a>
+                </div>
+            </div>
+            
+            <p class="text-[13px] font-medium text-brown flex items-center justify-center gap-1.5 italic">
+                Cha Nat Studio <i data-lucide="star" class="w-3.5 h-3.5 text-pinky-dark fill-pinky-light"></i>
+            </p>
+        </footer>
+    </div>
+
+    <div id="portfolioModal" class="modal fixed inset-0 z-[100] flex items-center justify-center bg-brown-dark/50 backdrop-blur-sm invisible opacity-0 p-4">
+        <div class="modal-content bg-white w-full max-w-sm rounded-[30px] shadow-2xl overflow-hidden flex flex-col max-h-[85vh] border-4 border-pinky-light relative">
+            <div id="modalHeaderBg" class="p-5 flex justify-between items-center bg-pinky-light">
+                <h3 id="modalTitle" class="font-medium text-lg flex items-center gap-2 text-brown"><span>หัวข้อ</span></h3>
+                <button onclick="closeModal()" class="w-8 h-8 shrink-0 bg-white/50 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-5 h-5 text-brown"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 bg-cream">
+                <div id="modalLinks" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const portfolioData = {
+            style: {
+                title: "เลือกลายเส้น",
+                icon: "palette",
+                headerClass: "bg-pinky-light",
+                links: [
+                    { name: "คลิกเพื่อดูรูปแบบลายเส้นทั้งหมด", url: "https://linkbio.co/cha-nat" }
+                ]
+            }
+        };
+
+        const modal = document.getElementById('portfolioModal');
+        function openModal(category) {
+            const data = portfolioData[category];
+            document.getElementById('modalTitle').innerHTML = `<i data-lucide="${data.icon}" class="w-5 h-5"></i> <span>${data.title}</span>`;
+            const container = document.getElementById('modalLinks');
+            container.innerHTML = '';
+            data.links.forEach(link => {
+                const a = document.createElement('a');
+                a.href = link.url; a.target = "_blank";
+                a.className = "flex items-center justify-between p-4 bg-white rounded-2xl border-2 border-transparent hover:border-pinky-light transition-all group";
+                a.innerHTML = `<span class="font-medium text-brown group-hover:text-pinky-dark">${link.name}</span><i data-lucide="external-link" class="w-4 h-4 text-pinky"></i>`;
+                container.appendChild(a);
+            });
+            lucide.createIcons();
+            modal.classList.remove('invisible', 'opacity-0');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modal.classList.remove('active');
+            setTimeout(() => { modal.classList.add('invisible'); document.body.style.overflow = ''; }, 300);
+        }
+    </script>
+</body>
+</html>
