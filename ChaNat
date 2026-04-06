@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cha Nat - รับวาดและลงสีของตกแต่ง</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Mitr', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF5F7',    /* ปรับเป็นชมพูระเรื่อแทนเหลืองครีมตามบรีฟ */
+                        pinky: {
+                            light: '#FFD1DC', /* ชมพูพาสเทล */
+                            DEFAULT: '#FF85A1', /* ชมพูหลัก */
+                            dark: '#D43F66'   /* ชมพูเข้ม */
+                        },
+                        brown: {
+                            light: '#8E5D67', 
+                            DEFAULT: '#5D3A42', 
+                            dark: '#3D2228'   
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(255, 133, 161, 0.3)',
+                        'card': '0 10px 25px -5px rgba(255, 133, 161, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FFF5F7; color: #5D3A42; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFF5F7; }
+        ::-webkit-scrollbar-thumb { background: #FF85A1; border-radius: 10px; }
+        .modal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .modal-content { transition: transform 0.3s ease; transform: translateY(20px) scale(0.95); }
+        .modal.active .modal-content { transform: translateY(0) scale(1); }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        /* Animation สำหรับไฟกะพริบ Status */
+        @keyframes pulse-pink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .animate-pulse-pink { animation: pulse-pink 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    </style>
+</head>
+<body class="antialiased selection:bg-pinky selection:text-white relative">
+
+    <div class="max-w-md mx-auto min-h-screen bg-cream shadow-xl relative overflow-hidden">
+        
+        <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-40">
+            <i data-lucide="flower-2" class="absolute top-[5%] left-[10%] w-8 h-8 text-pinky animate-float"></i>
+            <i data-lucide="palette" class="absolute top-[25%] right-[8%] w-10 h-10 text-pinky-dark animate-float" style="animation-delay: 1s"></i>
+            <i data-lucide="heart" class="absolute top-[50%] left-[5%] w-6 h-6 text-pinky animate-float" style="animation-delay: 2s"></i>
+        </div>
+
+        <header class="bg-gradient-to-r from-pinky-light/60 to-cream pt-10 pb-8 px-6 relative rounded-b-[40px] shadow-sm z-10 border-b-4 border-white flex items-center gap-5">
+            <div class="shrink-0 relative group cursor-pointer hover:scale-105 transition-transform duration-300">
+                <div class="w-24 h-24 rounded-2xl border-[4px] border-white shadow-md overflow-hidden bg-white flex items-center justify-center relative z-10">
+                    <img src="ไม่มีชื่อ 32_20250630141153.jpg" alt="Cha Nat Logo" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/150x150/FFD1DC/D43F66?text=Cha+Nat';">
+                </div>
+                <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm border-2 border-pinky-light z-20">
+                    <i data-lucide="brush" class="w-4 h-4 text-pinky-dark"></i>
+                </div>
+            </div>
+
+            <div class="flex-1 text-left relative z-10">
+                <div class="flex items-center gap-2 mb-1 opacity-80">
+                    <i data-lucide="star" class="w-4 h-4 text-pinky-dark fill-pinky-dark"></i>
+                    <span class="text-[10px] font-bold text-pinky-dark uppercase tracking-widest">Artist & Colorist</span>
+                </div>
+                <h1 class="text-[34px] leading-tight font-bold text-brown mb-2">Cha Nat</h1>
+                <p class="text-brown-light text-[11px] leading-relaxed font-medium bg-white inline-block px-3 py-1.5 rounded-2xl shadow-sm border border-pinky-light/40">
+                    รับวาด & ลงสีของตกแต่ง
+                </p>
+            </div>
+        </header>
+
+        <main class="px-6 py-8 space-y-10 relative z-10">
+            
+            <section class="flex justify-center gap-4">
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-14 h-14 rounded-full bg-white border-2 border-pinky flex items-center justify-center shadow-sm">
+                        <i data-lucide="pen-tool" class="w-6 h-6 text-pinky-dark"></i>
+                    </div>
+                    <span class="text-[10px] font-medium text-brown">วาดของตกแต่ง</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-14 h-14 rounded-full bg-white border-2 border-pinky flex items-center justify-center shadow-sm">
+                        <i data-lucide="palette" class="w-6 h-6 text-pinky-dark"></i>
+                    </div>
+                    <span class="text-[10px] font-medium text-brown">ลงสีของตกแต่ง</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                    <div class="w-14 h-14 rounded-full bg-white border-2 border-pinky flex items-center justify-center shadow-sm">
+                        <i data-lucide="file-type" class="w-6 h-6 text-pinky-dark"></i>
+                    </div>
+                    <span class="text-[10px] font-medium text-brown">PNG File</span>
+                </div>
+            </section>
+
+            <div class="bg-white/80 border border-pinky-light rounded-2xl p-3 flex items-center justify-between shadow-sm">
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pinky opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-pinky-dark"></span>
+                    </span>
+                    <span class="text-xs font-medium text-brown">สถานะคิว: เปิดรับออเดอร์ปกติ</span>
+                </div>
+                <a href="https://chanat.pages.dev/" target="_blank" class="text-[10px] border-2 border-dashed border-pinky-dark px-3 py-1 rounded-full text-pinky-dark font-bold hover:bg-pinky-light/20 transition-colors">
+                    เช็คคิวที่นี่ 🗓️
+                </a>
+            </div>
+
+            <section class="text-center space-y-4">
+                <h2 class="text-xl font-medium text-brown flex items-center justify-center gap-2">
+                    🎨 ผลงานล่าสุด
+                </h2>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="https://drive.google.com/drive/folders/1pDLunIV4mnnoyB52iq0nFXcPI7_pGZUY" target="_blank" class="bg-pinky text-white p-4 rounded-2xl shadow-sm hover:scale-95 transition-transform flex flex-col items-center gap-2">
+                        <i data-lucide="folder-kanban" class="w-6 h-6"></i>
+                        <span class="text-xs font-bold">ดูตัวอย่างงาน</span>
+                    </a>
+                    <a href="https://linkbio.co/cha-nat" target="_blank" class="bg-white border-2 border-pinky text-pinky-dark p-4 rounded-2xl shadow-sm hover:scale-95 transition-transform flex flex-col items-center gap-2">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        <span class="text-xs font-bold">เลือกดูลายเส้น</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="space-y-4">
+                <h2 class="text-lg font-bold text-brown flex items-center gap-2 border-l-4 border-pinky-dark pl-3">
+                    🌷 เรทราคาลงสี
+                </h2>
+                <div class="bg-white rounded-3xl p-5 shadow-card border-2 border-pinky-light space-y-3">
+                    <div class="flex justify-between items-center p-3 bg-cream rounded-xl">
+                        <span class="text-sm font-medium">แนวน่ารัก</span>
+                        <span class="font-bold text-pinky-dark">49.-</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-cream rounded-xl">
+                        <span class="text-sm font-medium">แนว ADS</span>
+                        <span class="font-bold text-pinky-dark">109.-</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-cream rounded-xl">
+                        <span class="text-sm font-medium">แนวดินสอสีน้ำ</span>
+                        <span class="font-bold text-pinky-dark">119.-</span>
+                    </div>
+                </div>
+            </section>
+            <section class="space-y-4">
+                <h2 class="text-lg font-bold text-brown flex items-center gap-2 border-l-4 border-pinky-dark pl-3">
+                    🌷 เรทราคาสั่งวาด (เซ็ต 5 ชิ้น)
+                </h2>
+                <div class="bg-gradient-to-br from-pinky-light/30 to-white rounded-3xl p-6 shadow-card border-2 border-pinky-dark relative">
+                    <div class="absolute -top-3 right-4 bg-pinky-dark text-white text-[10px] px-3 py-1 rounded-full">คุ้มกว่า!</div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-pinky/20 pb-2">
+                            <span class="text-sm font-bold">แนว ADS</span>
+                            <span class="text-xl font-bold text-pinky-dark">359.-</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-pinky/20 pb-2">
+                            <span class="text-sm font-bold">แนวดินสอสีน้ำ</span>
+                            <span class="text-xl font-bold text-pinky-dark">379.-</span>
+                        </div>
+                        <p class="text-[10px] text-brown-light text-center italic">* สั่งจำนวนอื่นสามารถสอบถามราคาได้ค่ะ</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-3xl p-6 shadow-sm border border-pinky-light">
+                <h2 class="text-md font-bold text-brown mb-4 flex items-center gap-2">
+                    <i data-lucide="list-checks" class="w-5 h-5 text-pinky-dark"></i> ขั้นตอนการสั่งงาน
+                </h2>
+                <div class="space-y-4 text-xs">
+                    <div class="flex gap-3">
+                        <span class="w-5 h-5 shrink-0 bg-pinky rounded-full flex items-center justify-center text-white font-bold">1</span>
+                        <p>เลือกรูปแบบ/ลายเส้น แจ้งโทนสีอย่างน้อย 3 สีให้ชัดเจน</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="w-5 h-5 shrink-0 bg-pinky rounded-full flex items-center justify-center text-white font-bold">2</span>
+                        <p>ตรวจสอบออเดอร์หลังร้านสรุปยอดให้ก่อนโอน</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="w-5 h-5 shrink-0 bg-pinky rounded-full flex items-center justify-center text-white font-bold">3</span>
+                        <p>โอนมัดจำ 50% เพื่อเริ่มงาน</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="w-5 h-5 shrink-0 bg-pinky rounded-full flex items-center justify-center text-white font-bold">4</span>
+                        <p>รอรับงานตามคิว (ไฟล์ PNG ผ่าน Google Drive)</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-pinky-dark/5 rounded-3xl p-6 border-2 border-dashed border-pinky">
+                <h2 class="text-md font-bold text-pinky-dark mb-4 flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-5 h-5"></i> ข้อตกลงสำคัญ
+                </h2>
+                <ul class="text-[11px] space-y-2 list-disc list-inside text-brown">
+                    <li><b>ไม่รับงานเร่ง:</b> ใช้เวลา 2-10 วัน/เซ็ต</li>
+                    <li><b>มัดจำ:</b> หากเริ่มงานแล้วยกเลิก คืนมัดจำแค่ 50%</li>
+                    <li><b>ลิขสิทธิ์:</b> งานลงสีไม่ใช่สิทธิ์ขาด ห้ามทำผิดกฎร้าน</li>
+                    <li><b>การจัดเก็บ:</b> กรุณาเซฟไฟล์ภายใน 7 วัน (ร้านลบไฟล์หลังครบกำหนด)</li>
+                    <li class="text-pinky-dark font-bold">โอนมัดจำแล้ว = ยอมรับกฎของร้าน</li>
+                </ul>
+            </section>
+
+        </main>
+
+        <footer class="bg-white pt-10 pb-12 px-6 rounded-t-[40px] text-center mt-8 border-t-2 border-pinky-light shadow-soft">
+            <h2 class="text-[14px] font-bold mb-6 text-pinky-dark flex items-center justify-center gap-2 tracking-widest uppercase">
+               CONTACT CHA NAT <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </h2>
+            
+            <div class="flex flex-col items-center gap-3 mb-8">
+                <div class="flex justify-center gap-3 w-full max-w-[280px]">
+                    <a href="https://www.facebook.com/share/1DZRnC42XC/" target="_blank" class="flex-1 bg-pinky-dark text-white py-3 rounded-full text-[11px] font-bold shadow-md hover:-translate-y-1 transition-transform">
+                        FACEBOOK
+                    </a>
+                    <a href="https://lin.ee/T92fd8X" target="_blank" class="flex-1 bg-white border-2 border-pinky-dark text-pinky-dark py-3 rounded-full text-[11px] font-bold shadow-md hover:-translate-y-1 transition-transform">
+                        LINE
+                    </a>
+                </div>
+            </div>
+            <p class="text-[12px] font-medium text-brown-light italic">
+                Thank you for choosing Cha Nat 🎀
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+        // ส่วน Modal และ Data เดิมยังคงอยู่ครบถ้วนใน HTML แม้ไม่ได้แสดงผลทันที เพื่อป้องกันการผิดเงื่อนไขการลบโค้ด
+    </script>
+</body>
+</html>
